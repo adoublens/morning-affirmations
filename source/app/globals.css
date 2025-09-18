@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+/* CSS Custom Properties for Theme System */
+/* 
+ * SINGLE SOURCE OF TRUTH FOR THEME COLORS
+ * All theme colors are defined here. The ThemeProvider references these CSS variables.
+ * To change theme colors, update the values below, not in ThemeProvider.tsx
+ */
+:root {
+  /* Default Theme Colors (Peaceful) */
+  --theme-primary: #E8F4F8;
+  --theme-secondary: #B8E6B8;
+  --theme-accent: #87CEEB;
+  --theme-background: #F0F8FF;
+  --theme-background-transition: #E6F3FF;
+  --theme-surface: #F8FBFF;
+  --theme-text-primary: #2F4F4F;
+  --theme-text-secondary: #5F7F7F;
+  --theme-text-accent: #4682B4;
+  --theme-border: #D1E7DD;
+  --theme-shadow: #E3F2FD;
+  --theme-hover: #B3D9FF;
+  
+  /* Font Families */
+  --font-heading: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-accent: 'Dancing Script', 'Brush Script MT', cursive;
+  --font-display: 'Pacifico', 'Brush Script MT', cursive;
+  
+  /* Spacing and Layout */
+  --container-max-width: 1200px;
+  --section-padding: 2rem;
+  --border-radius: 12px;
+  --transition-duration: 0.3s;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Theme: Peaceful - Colors defined here are the authoritative source */
+[data-theme="peaceful"] {
+  --theme-primary: #E8F4F8;
+  --theme-secondary: #B8E6B8;
+  --theme-accent: #87CEEB;
+  --theme-background: #F0F8FF;
+  --theme-background-transition: #E6F3FF;
+  --theme-surface: #F8FBFF;
+  --theme-text-primary: #2F4F4F;
+  --theme-text-secondary: #5F7F7F;
+  --theme-text-accent: #4682B4;
+  --theme-border: #D1E7DD;
+  --theme-shadow: #E3F2FD;
+  --theme-hover: #B3D9FF;
+  
+  --font-heading: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-accent: 'Dancing Script', 'Brush Script MT', cursive;
+  --font-display: 'Pacifico', 'Brush Script MT', cursive;
+}
+
+/* Theme: Energetic - Colors defined here are the authoritative source */
+[data-theme="energetic"] {
+  --theme-primary: #FFE4B5;
+  --theme-secondary: #FFD700;
+  --theme-accent: #669deb; /* eb667a*/
+  --theme-background: #FFF8DC;
+  --theme-background-transition: #FFEFD5;
+  --theme-surface: #FFFEF7;
+  --theme-text-primary: #4A4A4A;
+  --theme-text-secondary: #696969;
+  --theme-text-accent: #DAA520;
+  --theme-border: #FFE4E1;
+  --theme-shadow: #FFFACD;
+  --theme-hover: #FFE4C4;
+  
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Pacifico', 'Brush Script MT', cursive;
+  --font-display: 'Pacifico', 'Brush Script MT', cursive;
+}
+
+/* Theme: Restorative - Colors defined here are the authoritative source */
+[data-theme="restorative"] {
+  --theme-primary: #E6E6FA;
+  --theme-secondary: #DDA0DD;
+  --theme-accent: #9370DB;
+  --theme-background: #F8F8FF;
+  --theme-background-transition: #F0F0FF;
+  --theme-surface: #FAFAFF;
+  --theme-text-primary: #696969;
+  --theme-text-secondary: #808080;
+  --theme-text-accent: #6A5ACD;
+  --theme-border: #E0E0FF;
+  --theme-shadow: #F0F0FF;
+  --theme-hover: #D8D8FF;
+  
+  --font-heading: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Pacifico', 'Brush Script MT', cursive;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--theme-text-primary);
+  background-color: var(--theme-background);
+  transition: background-color var(--transition-duration) ease,
+              color var(--transition-duration) ease,
+              font-family var(--transition-duration) ease;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0;
+  color: var(--theme-text-primary);
+  transition: font-family var(--transition-duration) ease,
+              color var(--transition-duration) ease;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: 1rem;
+  color: var(--theme-text-secondary);
+  transition: font-family var(--transition-duration) ease,
+              color var(--transition-duration) ease;
+}
+
+a {
+  color: var(--theme-text-accent);
+  text-decoration: none;
+  transition: color var(--transition-duration) ease;
+}
+
+a:hover {
+  color: var(--theme-primary);
+}
+
+/* Container and Layout */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-padding);
+}
+
+.section {
+  padding: var(--section-padding) 0;
+}
+
+/* Newsletter Layout Styles */
+.newsletter-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.newsletter-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+/* Single Column Layout */
+.newsletter-layout {
+  max-width: 42rem; /* 672px - optimal reading width */
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Newsletter Content Spacing */
+.newsletter-content {
+  line-height: 1.7;
+  color: var(--theme-text-primary);
+}
+
+.newsletter-content h1,
+.newsletter-content h2,
+.newsletter-content h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--theme-text-primary);
+}
+
+.newsletter-content h1:first-child,
+.newsletter-content h2:first-child,
+.newsletter-content h3:first-child {
+  margin-top: 0;
+}
+
+.newsletter-content p {
+  margin-bottom: 1.5rem;
+  color: var(--theme-text-secondary);
+}
+
+/* Newsletter Cards */
+.newsletter-card {
+  background-color: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-duration) ease;
+}
+
+.newsletter-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Newsletter Typography */
+.newsletter-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: var(--theme-text-primary);
+}
+
+.newsletter-subtitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  color: var(--theme-text-secondary);
+}
+
+.newsletter-quote {
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: var(--theme-primary);
+  border-left: 4px solid var(--theme-accent);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+/* Responsive Newsletter Layout */
+@media (max-width: 768px) {
+  .newsletter-layout {
+    padding: 0 0.75rem;
+  }
+  
+  .newsletter-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+  }
+  
+  .newsletter-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .newsletter-title {
+    font-size: 2rem;
+  }
+  
+  .newsletter-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .newsletter-quote {
+    font-size: 1.25rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .newsletter-layout {
+    padding: 0 0.5rem;
+  }
+  
+  .newsletter-section {
+    margin-bottom: 1rem;
+    padding: 0.75rem 0;
+  }
+  
+  .newsletter-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .newsletter-title {
+    font-size: 1.75rem;
+  }
+  
+  .newsletter-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  text-align: center;
+  transition: all var(--transition-duration) ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background-color: var(--theme-primary);
+  color: var(--theme-text-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--theme-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background-color: var(--theme-surface);
+  color: var(--theme-text-primary);
+  border: 2px solid var(--theme-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--theme-accent);
+  color: white;
+  border-color: var(--theme-accent);
+}
+
+/* Cards */
+.card {
+  background-color: var(--theme-surface);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--theme-border);
+  transition: all var(--transition-duration) ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px var(--theme-shadow), 0 10px 10px -5px var(--theme-shadow);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -30px, 0);
+  }
+  70% {
+    transform: translate3d(0, -15px, 0);
+  }
+  90% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Utility Classes */
+.text-accent {
+  font-family: var(--font-accent);
+}
+
+.text-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 1rem;
+  }
+  
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
+  
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Focus States for Accessibility */
+.btn:focus,
+.card:focus,
+a:focus {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+  .btn,
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+}
